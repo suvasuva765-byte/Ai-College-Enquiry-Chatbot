@@ -97,8 +97,8 @@ python -m unittest discover -s tests -v
 
 This project is pre-configured for **Vercel Serverless Python (`@vercel/python`)**:
 
-- **`api/index.py`**: Exposes the standard WSGI `app` entrypoint for Vercel.
-- **`vercel.json`**: Routes all traffic (`/(.*)`) to `/api/index` and bundles `data/`, `models/`, and `static/`.
+- **`api/index.py`**: Exposes Vercel's vanilla Python `handler(BaseHTTPRequestHandler)` entrypoint backed by `ChatbotRouter` in `app.py`.
+- **`vercel.json`**: Routes all traffic (`/(.*)`) to `/api/index.py` without custom `functions` glob overrides (avoiding `[unused_function]` errors).
 - **`.vercelignore`**: Excludes `tests/`, `*.db`, and local caches to keep the serverless bundle well under Vercel's 250 MB unzipped limit (and `nltk` was removed in favor of a built-in pure-Python stemmer).
 - **Pre-trained Model & Read-Only Safety**: `models/intent_model.joblib` uses a SHA-256 hash of `data/intents.json` so Vercel cold starts load the model immediately without retraining, and `database.py` automatically stores SQLite in `/tmp/college_chatbot.db` when deployed on Vercel. *(Note: `/tmp` storage on serverless functions is ephemeral across cold starts; for permanent cloud storage, point `DATABASE_PATH` or swap in a managed database like Turso/Postgres.)*
 
