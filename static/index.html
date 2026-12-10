@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI College Enquiry Chatbot</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 16L10 26l22 10 22-10-22-10zm-14 14v10c0 4 6.3 8 14 8s14-4 14-8V30l-14 6.4L18 30zm30-1v11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-card">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5" />
+            <circle cx="22" cy="17.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="collegeShortName">EEC</h1>
+          <p id="collegeTagline">Excel Engineering College</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Quick Topics</h2>
+        <div class="topic-list">
+          <button class="topic-btn" data-query="Tell me about the college">About College</button>
+          <button class="topic-btn" data-query="What courses are offered?">Courses &amp; Intake</button>
+          <button class="topic-btn" data-query="Tell me about Excel Polytechnic College">Polytechnic / Diploma</button>
+          <button class="topic-btn" data-query="What is the fee structure?">Fee Structure</button>
+          <button class="topic-btn" data-query="What is the admission process?">Admission Process</button>
+          <button class="topic-btn" data-query="Important dates for admission">Important Dates</button>
+          <button class="topic-btn" data-query="Are scholarships available?">Scholarships</button>
+          <button class="topic-btn" data-query="How are the placements?">Placements &amp; Recruiters</button>
+          <button class="topic-btn" data-query="Is hostel facility available?">Hostel &amp; Mess</button>
+          <button class="topic-btn" data-query="Tell me about labs and library">Labs &amp; Campus Life</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section info-box">
+        <h2>Admissions Helpdesk</h2>
+        <p><strong>Helpline:</strong> <span id="infoHelpline">+91-99655-23999</span></p>
+        <p><strong>Email:</strong> <span id="infoEmail">admission@excelcolleges.com</span></p>
+        <p><strong>Hours:</strong> <span id="infoHours">Mon–Sat, 9 AM – 5 PM</span></p>
+        <p><strong>Engineering:</strong> <a id="infoWebsite" href="https://excelinstitutions.com/excel_engg/" target="_blank" rel="noopener">excelinstitutions.com/excel_engg</a></p>
+        <p><strong>Polytechnic:</strong> <a id="infoPolytechnicWebsite" href="https://excelinstitutions.com/excel_polytechnic/" target="_blank" rel="noopener">excelinstitutions.com/excel_polytechnic</a></p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="model-pill" id="modelStatusPill">NLP Model Ready</div>
+        <a href="/admin" class="admin-link">Admin Analytics &rarr;</a>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="header-left">
+          <button class="icon-btn mobile-menu-btn" id="menuToggleBtn" title="Toggle menu" aria-label="Toggle menu">&#9776;</button>
+          <div>
+            <h2 id="collegeFullName">Excel Engineering College</h2>
+            <div class="status-line">
+              <span class="status-dot"></span>
+              <span>Online &bull; Instant AI Admissions Support</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn-secondary" id="openEnquiryBtn">Submit Enquiry</button>
+          <button class="icon-btn" id="clearChatBtn" title="Clear conversation" aria-label="Clear conversation">&#8635;</button>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">&#9790;</button>
+        </div>
+      </header>
+
+      <section class="chat-messages" id="chatMessages" aria-live="polite">
+        <!-- Messages rendered dynamically -->
+      </section>
+
+      <div class="suggestions-bar" id="suggestionsBar">
+        <!-- Quick suggestion chips -->
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <button type="button" class="icon-btn voice-btn" id="voiceBtn" title="Voice input" aria-label="Voice input">&#127908;</button>
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Ask about B.Tech, BCA, fees, placements, hostel, or scholarships..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="send-btn" id="sendBtn">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Admission Enquiry Modal -->
+  <div class="modal-backdrop hidden" id="enquiryModal" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="enquiryTitle">Admission Enquiry &amp; Callback Request</h3>
+        <button class="icon-btn" id="closeEnquiryBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="enquiryForm" class="enquiry-form">
+        <label>
+          Full Name *
+          <input type="text" name="full_name" placeholder="e.g., Aarav Sharma" required />
+        </label>
+        <label>
+          Email Address *
+          <input type="email" name="email" placeholder="e.g., aarav@example.com" required />
+        </label>
+        <label>
+          Phone Number *
+          <input type="tel" name="phone" placeholder="e.g., 9876543210" required />
+        </label>
+        <label>
+          Interested Program *
+          <select name="course" id="enquiryCourseSelect" required>
+            <option value="">Select a course...</option>
+            <option value="B.E. CSE">B.E. in Computer Science &amp; Engineering (CSE)</option>
+            <option value="B.Tech AI & ML">B.Tech in Artificial Intelligence &amp; ML</option>
+            <option value="B.Tech AI & DS">B.Tech in Artificial Intelligence &amp; Data Science</option>
+            <option value="B.E. ECE">B.E. in Electronics &amp; Communication</option>
+            <option value="B.E. Aeronautical">B.E. in Aeronautical Engineering</option>
+            <option value="MCA">Master of Computer Applications (MCA)</option>
+            <option value="MBA">Master of Business Administration (MBA)</option>
+            <option value="Diploma / Polytechnic">Diploma / Polytechnic (Excel Polytechnic)</option>
+          </select>
+        </label>
+        <label>
+          Question / Preferred Callback Time
+          <textarea name="message" rows="3" placeholder="Any specific question about fees, scholarship, or campus visit?"></textarea>
+        </label>
+        <div class="form-status" id="enquiryFormStatus"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="cancelEnquiryBtn">Cancel</button>
+          <button type="submit" class="send-btn">Submit Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

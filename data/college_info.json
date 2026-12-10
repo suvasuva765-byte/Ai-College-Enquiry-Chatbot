@@ -1,0 +1,139 @@
+{
+  "college_name": "Excel Engineering College",
+  "short_name": "EEC",
+  "tagline": "An Autonomous Institution | NAAC 'A+' Grade | Affiliated to Anna University",
+  "established": 2007,
+  "affiliation": "Autonomous Institution affiliated to Anna University, Chennai; Approved by AICTE & UGC 2(f), 12(B)",
+  "accreditation": "NAAC 'A+' Grade & NBA Accredited Programs (Aero, CSE, Mech, ECE)",
+  "address": "NH-544, Salem Main Road, Pallakkapalayam, Komarapalayam, Namakkal District, Tamil Nadu - 637303",
+  "helpline": "+91-99655-23999 / +91-99655-33370",
+  "admissions_email": "admission@excelcolleges.com",
+  "website": "https://excelinstitutions.com/excel_engg/",
+  "group_website": "https://excelinstitutions.com/",
+  "polytechnic_name": "Excel Polytechnic College, Komarapalayam (Excel Group Institutions)",
+  "polytechnic_website": "https://excelinstitutions.com/excel_polytechnic/",
+  "office_hours": "Monday to Saturday, 9:00 AM - 5:00 PM",
+  "courses": {
+    "btech_cse": {
+      "name": "B.E. in Computer Science & Engineering (CSE)",
+      "aliases": [
+        "be cse",
+        "btech cse",
+        "cse",
+        "computer science",
+        "b.tech cse",
+        "b.e cse",
+        "btech"
+      ],
+      "duration": "4 Years (8 Semesters)",
+      "intake": 180,
+      "annual_fee": "As per TNEA / Tamil Nadu Govt & Management norms (visit https://excelinstitutions.com/excel_engg/ for latest fee card)",
+      "eligibility": "10+2 with Physics, Chemistry & Mathematics as per Anna University / TNEA norms.",
+      "highlights": "NBA Accredited program with specializations in Cloud Computing, Full-Stack Development, and Cybersecurity."
+    },
+    "btech_aiml": {
+      "name": "B.Tech in Artificial Intelligence & Machine Learning (AI & ML)",
+      "aliases": [
+        "aiml",
+        "ai ml",
+        "ai & ml",
+        "artificial intelligence",
+        "machine learning",
+        "btech aiml",
+        "b.tech ai & ml"
+      ],
+      "duration": "4 Years (8 Semesters)",
+      "intake": 120,
+      "annual_fee": "As per TNEA / Tamil Nadu Govt & Management norms (visit https://excelinstitutions.com/excel_engg/ for latest fee card)",
+      "eligibility": "10+2 with Physics, Chemistry & Mathematics as per Anna University / TNEA norms.",
+      "highlights": "Focused on Deep Learning, NLP, Computer Vision, and industry-aligned AI projects."
+    },
+    "btech_aids": {
+      "name": "B.Tech in Artificial Intelligence & Data Science (AI & DS)",
+      "aliases": [
+        "aids",
+        "ai ds",
+        "ai & ds",
+        "data science",
+        "btech aids"
+      ],
+      "duration": "4 Years (8 Semesters)",
+      "intake": 120,
+      "annual_fee": "As per TNEA / Tamil Nadu Govt & Management norms (visit https://excelinstitutions.com/excel_engg/ for latest fee card)",
+      "eligibility": "10+2 with Physics, Chemistry & Mathematics as per Anna University / TNEA norms.",
+      "highlights": "Big Data Analytics, Statistical Modeling, Python/R Engineering, and Cloud Data Pipelines."
+    },
+    "btech_ece": {
+      "name": "B.E. in Electronics & Communication Engineering (ECE)",
+      "aliases": [
+        "ece",
+        "electronics",
+        "btech ece",
+        "be ece",
+        "communication engineering"
+      ],
+      "duration": "4 Years (8 Semesters)",
+      "intake": 120,
+      "annual_fee": "As per TNEA / Tamil Nadu Govt & Management norms (visit https://excelinstitutions.com/excel_engg/ for latest fee card)",
+      "eligibility": "10+2 with Physics, Chemistry & Mathematics as per Anna University / TNEA norms.",
+      "highlights": "NBA Accredited program featuring VLSI Design, IoT, Robotics, and Embedded Systems labs."
+    },
+    "be_aero": {
+      "name": "B.E. in Aeronautical Engineering",
+      "aliases": [
+        "aero",
+        "aeronautical",
+        "aeronautical engineering",
+        "be aero"
+      ],
+      "duration": "4 Years (8 Semesters)",
+      "intake": 60,
+      "annual_fee": "As per TNEA / Tamil Nadu Govt & Management norms (visit https://excelinstitutions.com/excel_engg/ for latest fee card)",
+      "eligibility": "10+2 with Physics, Chemistry & Mathematics as per Anna University / TNEA norms.",
+      "highlights": "NBA Accredited flagship program with Aerodynamics, Propulsion, and Flight Simulation facilities."
+    },
+    "mca": {
+      "name": "Master of Computer Applications (MCA)",
+      "aliases": [
+        "mca",
+        "master of computer applications"
+      ],
+      "duration": "2 Years (4 Semesters)",
+      "intake": 60,
+      "annual_fee": "As per TANCET / Anna University & Management norms (visit https://excelinstitutions.com/excel_engg/)",
+      "eligibility": "Recognized Bachelor's degree (BCA / B.Sc CS / IT or any degree with Mathematics at 10+2 or UG level) + TANCET / CET score.",
+      "highlights": "Enterprise Software Engineering, Distributed Cloud Systems, and Applied AI."
+    },
+    "mba": {
+      "name": "Master of Business Administration (MBA)",
+      "aliases": [
+        "mba",
+        "master of business administration",
+        "management"
+      ],
+      "duration": "2 Years (4 Semesters)",
+      "intake": 120,
+      "annual_fee": "As per TANCET / Anna University & Management norms (visit https://excelinstitutions.com/excel_engg/)",
+      "eligibility": "Bachelor's degree in any discipline with minimum 50% marks (45% for reserved categories) + TANCET / MAT / CAT.",
+      "highlights": "Specializations in Finance, Marketing, Human Resources, Operations, and Business Analytics."
+    },
+    "diploma_polytechnic": {
+      "name": "Diploma Programs — Excel Polytechnic College, Komarapalayam (Excel Group Institutions)",
+      "website": "https://excelinstitutions.com/excel_polytechnic/",
+      "aliases": [
+        "polytechnic",
+        "diploma",
+        "excel polytechnic",
+        "excel hi tech polytechnic",
+        "excel hi-tech polytechnic",
+        "excel hi-tech polytechnic college komarapalayam",
+        "hi tech polytechnic"
+      ],
+      "duration": "3 Years (Full-Time Diploma; 2 Years Lateral Entry)",
+      "intake": 420,
+      "annual_fee": "As per DTE Tamil Nadu & Management norms (visit https://excelinstitutions.com/excel_polytechnic/ for details)",
+      "eligibility": "10th Pass (SSLC) for 3-Year Diploma; 12th / ITI for Direct Second Year Lateral Entry.",
+      "highlights": "AICTE & DTE approved Diploma in Mechanical, Civil, EEE, ECE, Automobile, Computer Engineering, MLT & X-Ray Technology at Pallakkapalayam, Komarapalayam."
+    }
+  }
+}

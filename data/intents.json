@@ -1,0 +1,508 @@
+{
+  "college_name": "Excel Engineering College",
+  "website": "https://excelinstitutions.com/",
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "hey there",
+        "hi there",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hi bot",
+        "hello assistant",
+        "namaste",
+        "is anyone there",
+        "start chat",
+        "greetings",
+        "hello chatbot",
+        "hi anyone online",
+        "hello helpdesk",
+        "hey assistant"
+      ],
+      "responses": [
+        "Hello! Welcome to Excel Engineering College ({short_name}) — https://excelinstitutions.com/. I'm your AI College Enquiry Assistant. How can I help you today? You can ask me about courses, fees, admissions, placements, hostels, or scholarships.",
+        "Hi there! Welcome to Excel Engineering College ({short_name}) Helpdesk (https://excelinstitutions.com/). Ask me anything about admissions, programs, fee structure, campus facilities, or placement records!"
+      ],
+      "suggestions": ["Courses Offered", "Admission Process", "Fee Structure", "Placements", "Hostel Facilities"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "exit",
+        "quit",
+        "talk to you later",
+        "have a nice day",
+        "bye bye",
+        "catch you later",
+        "done for now",
+        "end conversation",
+        "good night",
+        "closing chat now",
+        "see you soon",
+        "bye for now",
+        "okay bye",
+        "goodbye assistant",
+        "exit chat"
+      ],
+      "responses": [
+        "Goodbye! Thank you for reaching out to {short_name}. Feel free to return anytime or call our helpline at {helpline}. Best wishes for your academic journey!",
+        "See you soon! If you have more questions later, I'm always here to help. Have a great day ahead!"
+      ],
+      "suggestions": ["Contact Us", "Apply Now"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "thank you so much",
+        "thanks a lot",
+        "thx",
+        "helpful",
+        "that was helpful",
+        "appreciate it",
+        "great help",
+        "awesome thanks",
+        "okay thanks",
+        "much appreciated",
+        "thank u",
+        "thanks for the info",
+        "thank you for helping",
+        "really helpful thanks"
+      ],
+      "responses": [
+        "You're very welcome! Let me know if there's anything else you'd like to know about {short_name}.",
+        "Glad I could help! Feel free to ask more questions about admissions, courses, or campus life."
+      ],
+      "suggestions": ["Submit Enquiry", "Campus Tour", "Scholarships"]
+    },
+    {
+      "tag": "bot_identity",
+      "patterns": [
+        "who are you",
+        "what are you",
+        "what is your name",
+        "are you a robot",
+        "are you human",
+        "tell me about yourself",
+        "how do you work",
+        "what can you do",
+        "help me understand what you can answer",
+        "are you an ai assistant",
+        "introduce yourself bot",
+        "who built this chatbot",
+        "are you a real person or bot",
+        "what is your purpose",
+        "which ai powers this chatbot"
+      ],
+      "responses": [
+        "I am the {short_name} AI College Enquiry Chatbot! I use Natural Language Processing (TF-IDF + Machine Learning intent classification) to answer your questions instantly about courses, fees, admissions, scholarships, hostels, placements, and campus facilities."
+      ],
+      "suggestions": ["About College", "Courses Offered", "Admission Process"]
+    },
+    {
+      "tag": "about_college",
+      "patterns": [
+        "tell me about the college",
+        "about college",
+        "college overview",
+        "when was the college established",
+        "is the college NAAC accredited",
+        "is it AICTE approved",
+        "college affiliation and recognition",
+        "ranking and accreditation",
+        "where is the campus located",
+        "campus address and location",
+        "how big is the campus",
+        "why choose this college",
+        "history and accreditation of college",
+        "university affiliation details",
+        "college reputation and recognition",
+        "is this college approved by UGC and AICTE",
+        "tell me about Excel Engineering College",
+        "tell me about EEC campus and accreditation",
+        "overview of Excel Group Institutions"
+      ],
+      "responses": [
+        "**Excel Engineering College ({short_name})** — *{tagline}*\n\n• **Established:** {established}\n• **Affiliation & Approval:** {affiliation}\n• **Accreditation:** {accreditation}\n• **Campus Address:** {address}\n• **Group Portal:** https://excelinstitutions.com/\n• **Engineering Portal:** {website}\n• **Campus Highlights:** Situated along NH-544 (Salem–Coimbatore Highway) with smart classrooms, NBA-accredited engineering departments, dedicated AI & Robotics labs, central library, and hostel facilities."
+      ],
+      "suggestions": ["Courses Offered", "Placements", "Hostel Facilities", "Contact Us"]
+    },
+    {
+      "tag": "courses_overview",
+      "patterns": [
+        "what courses are offered",
+        "list all courses",
+        "available programs",
+        "which degrees do you provide",
+        "tell me about departments and branches",
+        "undergraduate and postgraduate courses",
+        "what streams are available",
+        "courses in your college",
+        "engineering and management programs",
+        "do you have btech and mca",
+        "do you offer aeronautical or mba",
+        "course details and duration",
+        "all academic programs list",
+        "branches offered in btech",
+        "degree programs available",
+        "what programs can I study here",
+        "list of UG and PG courses",
+        "show all available courses"
+      ],
+      "responses": [
+        "**Programs Offered at {college_name} ({short_name}):**\n\n**Undergraduate (B.E. / B.Tech — 4 Years):**\n• Computer Science & Engineering (CSE) — *NBA Accredited*\n• Artificial Intelligence & Machine Learning (AI & ML)\n• Artificial Intelligence & Data Science (AI & DS)\n• Electronics & Communication Engineering (ECE) — *NBA Accredited*\n• Aeronautical Engineering — *NBA Accredited*\n• Also: Mechanical (NBA), IT, CSBS, EEE, Civil, Biomedical, Agri, Food Tech, Petrochemical & Safety and Fire Engineering.\n\n**Postgraduate (2 Years):**\n• M.E. / M.Tech, **MBA**, and **MCA**\n\nVisit {website} or ask about a specific course (e.g., *\"Tell me about B.Tech AI & ML\"*) for full details!"
+      ],
+      "suggestions": ["B.Tech AI & ML Details", "B.E. Aeronautical", "MCA Details", "Fee Structure"]
+    },
+    {
+      "tag": "eligibility",
+      "patterns": [
+        "what is the eligibility criteria",
+        "eligibility for admission",
+        "minimum percentage required",
+        "how much marks needed in 12th",
+        "qualifying exam requirements",
+        "can students apply via TNEA",
+        "is TANCET required for mba and mca",
+        "entrance exam for mba and mca",
+        "criteria to get admission",
+        "percentage criteria for courses",
+        "eligibility requirements for joining",
+        "eligibility rules for courses",
+        "minimum marks required in graduation",
+        "who can apply for btech or mca",
+        "what percentage is required in 12th",
+        "qualifying criteria for UG and PG",
+        "do I need TNEA or TANCET score for eligibility"
+      ],
+      "responses": [
+        "**General Eligibility Criteria at {college_name}:**\n• **B.E. / B.Tech:** 10+2 with Physics, Chemistry & Mathematics as per Anna University / TNEA counseling norms.\n• **MCA:** Recognized Bachelor's degree (BCA / B.Sc CS / IT or degree with Maths at 10+2 or UG level) + TANCET / CET score.\n• **MBA:** Bachelor's degree in any discipline with minimum 50% marks (45% for reserved categories) + TANCET / MAT / CAT.\n\nCheck {website} or mention a specific course name for exact details!"
+      ],
+      "suggestions": ["Admission Process", "Important Dates", "Apply Now"]
+    },
+    {
+      "tag": "fee_structure",
+      "patterns": [
+        "what is the fee structure",
+        "how much is the fees",
+        "annual tuition fee",
+        "course fee details",
+        "cost of studying",
+        "can I pay fees in installments",
+        "payment modes for fees",
+        "education loan assistance",
+        "semester wise fee payment",
+        "is there any caution deposit or exam fee",
+        "total fees for 4 years",
+        "tuition fee per year",
+        "fee breakup and payment options",
+        "how much does btech cost",
+        "what is the yearly fee",
+        "tuition fee structure for all courses",
+        "is bank loan available for fees"
+      ],
+      "responses": [
+        "**Fee Structure ({short_name}):**\nTuition and hostel fees follow **Anna University / TNEA Government Quota & Management Quota norms** and vary by program and scholarship eligibility.\n\n• **Official Website:** {website}\n• **Admissions Office:** {helpline} | {admissions_email}\n• **Financial Support:** Education loan documentation support and government/merit scholarships are available through the Admissions Cell."
+      ],
+      "suggestions": ["Scholarships", "Hostel Fees", "Admission Process", "Submit Enquiry"]
+    },
+    {
+      "tag": "admission_process",
+      "patterns": [
+        "how to apply for admission",
+        "what is the admission process",
+        "how can I get admission",
+        "steps to take admission",
+        "online application form for admission",
+        "counseling and seat allotment",
+        "is there direct admission or management quota",
+        "how to register for admission",
+        "admission procedure step by step",
+        "where to submit admission application",
+        "seat allotment and counseling process",
+        "process of joining this college",
+        "admission steps and registration",
+        "how does admission counseling work",
+        "procedure to apply online",
+        "steps for new admission"
+      ],
+      "responses": [
+        "**Admission Process at {college_name} (Step-by-Step):**\n1. **Online Enquiry / Registration:** Visit {website} or click **Submit Enquiry** right here to register your interest.\n2. **Counseling / Merit Screening:** Apply through **TNEA** (for B.E./B.Tech), **TANCET** (for MCA/MBA/M.E.), or Management Quota counseling.\n3. **Document Verification:** Submit 10th & 12th marksheets, Transfer Certificate, Community/Nativity Certificate (if applicable), and ID proof.\n4. **Seat Confirmation:** Complete admission formalities at the campus Admissions Cell ({helpline})."
+      ],
+      "suggestions": ["Important Dates", "Eligibility", "Submit Enquiry", "Documents Required"]
+    },
+    {
+      "tag": "documents_required",
+      "patterns": [
+        "what documents are required for admission",
+        "list of certificates needed",
+        "documents for verification",
+        "do I need migration certificate",
+        "papers required during counseling",
+        "marksheets and id proof required",
+        "checklist of admission documents",
+        "which certificates to bring for admission",
+        "original documents needed for verification",
+        "transfer certificate and marksheet requirement",
+        "documents needed at the time of joining",
+        "what papers should I carry for verification",
+        "certificates required during admission",
+        "is Aadhaar and TC required for verification",
+        "document checklist for admission"
+      ],
+      "responses": [
+        "**Documents Required at Admission Verification:**\n• 10th & 12th Marksheets and Passing Certificates (Original + 2 copies)\n• Graduation Marksheets (for MCA / MBA)\n• Entrance Exam Scorecard (JEE / CET / NIMCET / CAT / MAT)\n• Transfer Certificate (TC) & Migration Certificate\n• Character Certificate & Medical Fitness Certificate\n• Aadhaar Card / Govt Photo ID & 4 recent passport-size photographs\n• Category / Income Certificate (if applying for reservation/scholarship)"
+      ],
+      "suggestions": ["Admission Process", "Important Dates", "Scholarships"]
+    },
+    {
+      "tag": "important_dates",
+      "patterns": [
+        "when do admissions start",
+        "last date to apply",
+        "admission deadline",
+        "important dates for admission",
+        "when will classes begin",
+        "academic calendar and session start",
+        "counseling schedule dates",
+        "entrance exam dates",
+        "is admission open right now",
+        "application closing date",
+        "when is the orientation day",
+        "deadline for submitting application form",
+        "when does the new semester start",
+        "last date of registration",
+        "important admission dates and schedule"
+      ],
+      "responses": [
+        "**Admission Calendar & Key Dates ({short_name}):**\n• **Admissions & Enquiry Portal:** Open now at {website}\n• **TNEA / TANCET Counseling Windows:** As notified by Anna University / DOTE Tamil Nadu\n• **Management Quota Counseling:** Open on campus (Mon–Sat, {office_hours})\n\nClick **Submit Enquiry** or call {helpline} for exact current batch dates!"
+      ],
+      "suggestions": ["Admission Process", "Submit Enquiry", "Fee Structure"]
+    },
+    {
+      "tag": "scholarships",
+      "patterns": [
+        "are scholarships available",
+        "scholarship schemes",
+        "fee waiver or discount",
+        "merit based scholarship",
+        "financial aid for needy students",
+        "government scholarship support",
+        "how to apply for scholarship",
+        "tuition fee concession for toppers",
+        "sports quota scholarship",
+        "scholarship criteria and percentage",
+        "ews scholarship and fee concession",
+        "scholarships offered by college",
+        "do you provide scholarship for merit students",
+        "any fee concession or scholarship",
+        "scholarship benefits and waiver"
+      ],
+      "responses": [
+        "**Scholarships & Financial Aid at {short_name}:**\n• **Merit Scholarship:** Up to **50% tuition waiver** for 90%+ in 10+2 or top JEE/CET percentiles.\n• **Academic Excellence Award:** 25% waiver for maintaining 9.0+ CGPA each year.\n• **EWS / Financial Need Aid:** Need-based tuition support up to 40%.\n• **Sports & Cultural Quota:** 20%–35% waiver for state/national-level achievers.\n• **Government Schemes:** Full facilitation for NSP, State Post-Matric & Minority scholarships."
+      ],
+      "suggestions": ["Fee Structure", "Eligibility", "Submit Enquiry"]
+    },
+    {
+      "tag": "hostel_mess",
+      "patterns": [
+        "is hostel facility available",
+        "hostel and mess details",
+        "hostel fees per year",
+        "boys and girls hostel rooms",
+        "ac and non ac hostel rooms",
+        "how is the mess food",
+        "hostel rules and curfew",
+        "campus accommodation",
+        "wifi and laundry in hostel",
+        "hostel security and warden",
+        "hostel room sharing and rent",
+        "dormitory and mess charges",
+        "tell me about hostel rooms and mess",
+        "what is the hostel fee with mess",
+        "separate hostel for girls and boys"
+      ],
+      "responses": [
+        "**Hostel & Mess Facilities — Excel Engineering College ({short_name}):**\n• **Separate Hostels:** Dedicated Boys & Girls hostels inside the secure campus with 24×7 security & resident wardens.\n• **Amenities:** Furnished rooms, hygienic dining mess, Wi-Fi connectivity, RO drinking water, study halls, gym, and recreation areas.\n• **Fee & Availability:** Contact the Admissions Office ({helpline}) or visit https://excelinstitutions.com/ for current hostel fee details."
+      ],
+      "suggestions": ["Transport Facility", "Fee Structure", "Campus Facilities"]
+    },
+    {
+      "tag": "transport",
+      "patterns": [
+        "is bus facility available",
+        "college transport and buses",
+        "bus routes and timings",
+        "transportation fee",
+        "how to reach college by metro or bus",
+        "nearest metro station to campus",
+        "shuttle service for day scholars",
+        "college bus service routes",
+        "public transport near campus",
+        "bus charges per year",
+        "do you have college buses",
+        "transport charges and bus pass",
+        "metro connectivity to campus",
+        "how far is the metro station from college",
+        "college bus routes and transport fee",
+        "shuttle and bus facility for students"
+      ],
+      "responses": [
+        "**College Transport & Connectivity — Excel Engineering College ({short_name}):**\n• **College Bus Fleet:** Extensive bus routes operating across Namakkal, Salem, Erode, Tiruchengode, Komarapalayam, and nearby towns.\n• **Highway Access:** Located right on National Highway NH-544 (Salem–Coimbatore Highway) at Pallakkapalayam, Komarapalayam.\n• **Route & Fee Info:** Call {helpline} or check https://excelinstitutions.com/ for specific boarding points."
+      ],
+      "suggestions": ["Hostel Facilities", "Contact Us", "Campus Tour"]
+    },
+    {
+      "tag": "placements",
+      "patterns": [
+        "how are the placements",
+        "placement record and statistics",
+        "highest and average package",
+        "which companies visit for recruitment",
+        "top recruiters",
+        "placement percentage",
+        "internship opportunities",
+        "training and placement cell",
+        "salary package offered",
+        "does college help with jobs",
+        "campus recruitment drive",
+        "placement stats and recruiters",
+        "average ctc and job offers",
+        "what is the highest package",
+        "how many students get placed every year",
+        "placement training and internships"
+      ],
+      "responses": [
+        "**Placements & Career Development — Excel Engineering College ({short_name}):**\n• **Training & Placement Cell:** Dedicated placement training from early semesters covering aptitude, coding, communication, and mock interviews.\n• **Industry Connect:** Regular campus recruitment drives by leading IT, core engineering, and management companies.\n• **More Details:** Explore placement records and recruiters at https://excelinstitutions.com/ or {website}."
+      ],
+      "suggestions": ["Courses Offered", "B.Tech AI & ML Details", "Submit Enquiry"]
+    },
+    {
+      "tag": "facilities_labs_library",
+      "patterns": [
+        "what facilities are in the campus",
+        "tell me about labs and library",
+        "computer labs and wifi",
+        "sports and gym facilities",
+        "canteen and medical facility",
+        "clubs and technical fests",
+        "extracurricular activities",
+        "library timing and digital resources",
+        "campus infrastructure",
+        "cafeteria sports ground and wifi",
+        "ai lab and robotics lab details",
+        "do you have library and computer labs",
+        "sports complex and student clubs",
+        "cultural fest and tech events on campus"
+      ],
+      "responses": [
+        "**Campus Infrastructure & Student Life — Excel Engineering College ({short_name}):**\n• **Labs & Innovation:** Modern computing centers, AI & Data Science labs, Aeronautical, ECE/VLSI, Mechanical, and research workshops.\n• **Central Library:** Rich collection of engineering & management books, national/international e-journals, and digital library access.\n• **Sports & Clubs:** Outdoor playgrounds, indoor games, NSS/NCC, technical symposiums, and student clubs.\n• **Virtual Overview:** Visit https://excelinstitutions.com/ or {website} for campus galleries."
+      ],
+      "suggestions": ["Hostel Facilities", "Placements", "Campus Tour"]
+    },
+    {
+      "tag": "faculty_academics",
+      "patterns": [
+        "how is the faculty",
+        "qualification of teachers and professors",
+        "student faculty ratio",
+        "attendance policy and rules",
+        "exam pattern and grading system",
+        "semester exams and internal marks",
+        "teaching quality and faculty profile",
+        "faculty mentorship program",
+        "minimum attendance percentage",
+        "professors and teaching staff",
+        "cgpa grading and internal assessment",
+        "are professors PhD qualified",
+        "how much attendance is compulsory",
+        "academic grading and faculty mentorship",
+        "tell me about attendance rules and exams",
+        "teacher qualification and student ratio"
+      ],
+      "responses": [
+        "**Faculty & Academic System — Excel Engineering College ({short_name}):**\n• **Autonomous Curriculum:** Industry-oriented Choice-Based Credit System (CBCS) under Anna University autonomous regulations.\n• **Faculty & Mentoring:** Qualified professors and research faculty providing continuous academic mentoring and project guidance.\n• **Academic Calendar & Regulations:** Check https://excelinstitutions.com/ or {website} for department-wise syllabi and academic rules."
+      ],
+      "suggestions": ["Courses Offered", "Placements", "About College"]
+    },
+    {
+      "tag": "contact_visit",
+      "patterns": [
+        "contact details",
+        "phone number of college",
+        "email id for admissions",
+        "how can I contact admission cell",
+        "can I visit the campus",
+        "book a campus tour",
+        "office hours and working days",
+        "helpline number",
+        "address of college",
+        "admission cell phone and email",
+        "college contact number and timings",
+        "what is the helpline phone number",
+        "visiting hours for admission office",
+        "email and phone contact details"
+      ],
+      "responses": [
+        "**Contact & Campus Visit — Excel Engineering College ({short_name}):**\n• **Admissions Helpline:** {helpline}\n• **Email:** {admissions_email}\n• **Group Website:** https://excelinstitutions.com/\n• **Engineering Portal:** {website}\n• **Address:** {address}\n• **Visiting Hours:** {office_hours}\n\nYou can also click **Submit Enquiry** below to schedule a campus visit or request a callback from an admission counselor!"
+      ],
+      "suggestions": ["Submit Enquiry", "Transport Facility", "Admission Process"]
+    },
+    {
+      "tag": "apply_enquiry",
+      "patterns": [
+        "submit an enquiry",
+        "book counseling session",
+        "request a callback",
+        "fill enquiry form",
+        "register my interest",
+        "how do i talk to admission counselor",
+        "schedule campus visit",
+        "open enquiry form",
+        "connect me with counselor",
+        "callback from admission office",
+        "i want a call back from admissions",
+        "how to submit enquiry form",
+        "apply for counseling callback",
+        "i want to submit an admission enquiry",
+        "book a callback with counselor"
+      ],
+      "responses": [
+        "I'd be happy to connect you with our Admissions Team! Click the **Submit Enquiry** button right below (or in the header) to share your name, contact details, and preferred course—our counselor will reach out within 24 hours."
+      ],
+      "suggestions": ["Open Enquiry Form", "Important Dates", "Contact Us"]
+    },
+    {
+      "tag": "polytechnic_diploma",
+      "patterns": [
+        "excel polytechnic college",
+        "excel hi tech polytechnic college",
+        "excel hi-tech polytechnic",
+        "polytechnic courses offered",
+        "diploma courses after 10th",
+        "what is the polytechnic college website",
+        "diploma engineering branches",
+        "do you have polytechnic diploma programs",
+        "eligibility for diploma polytechnic",
+        "lateral entry diploma admission",
+        "tell me about excel polytechnic",
+        "polytechnic admission and website",
+        "diploma in mechanical civil ece computer engineering",
+        "dte approved polytechnic college"
+      ],
+      "responses": [
+        "**Excel Polytechnic College, Komarapalayam (Excel Group Institutions):**\n• **Official Polytechnic Portal:** https://excelinstitutions.com/excel_polytechnic/\n• **Group Portal:** https://excelinstitutions.com/\n• **Established:** 2008 | **Approval:** AICTE, New Delhi & DTE, Government of Tamil Nadu\n• **Location:** NH-544, Salem Main Road, Pallakkapalayam, Komarapalayam, Namakkal District, Tamil Nadu - 637303\n• **3-Year Diploma Programs:** Mechanical, Civil, EEE, ECE, Automobile, Computer Engineering, Medical Lab Technology (MLT), and X-Ray Technology.\n• **Eligibility:** 10th Pass (SSLC) for 1st Year; 12th / ITI for Direct 2nd Year Lateral Entry."
+      ],
+      "suggestions": ["Courses Offered", "Admission Process", "Contact Us", "Submit Enquiry"]
+    }
+  ]
+}
