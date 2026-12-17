@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+import html
 import json
 import mimetypes
 import os
@@ -17,6 +19,13 @@ from nlp_engine import CollegeChatbotNLP
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
+
+
+def resolve_base_url(headers: Any) -> str:
+    """Resolve the public base URL from request headers for SEO sitemaps & canonical tags."""
+    host = headers.get("X-Forwarded-Host") or headers.get("Host") or "127.0.0.1:8000"
+    proto = headers.get("X-Forwarded-Proto") or ("https" if "vercel" in str(host).lower() else "http")
+    return f"{proto}://{host}".rstrip("/")
 
 
 class ChatbotRouter:
@@ -42,18 +51,48 @@ class ChatbotRouter:
         ]
         return int(status), headers, body
 
-    def _serve_static(self, rel_path: str) -> tuple[int, list[tuple[str, str]], bytes]:
+    def _serve_static(self, rel_path: str, base_url: str = "") -> tuple[int, list[tuple[str, str]], bytes]:
         target = (STATIC_DIR / rel_path).resolve()
         if not str(target).startswith(str(STATIC_DIR.resolve())) or not target.is_file():
             return self._json_response({"error": "Not found"}, HTTPStatus.NOT_FOUND)
         content_type, _ = mimetypes.guess_type(str(target))
         content = target.read_bytes()
+
+        # Inject dynamic canonical URL and optional Google Search Console token into index.html
+        if rel_path == "index.html":
+            text = content.decode("utf-8")
+            extra_head: list[str] = []
+            if base_url:
+                safe_url = html.escape(base_url, quote=True)
+                extra_head.append(f'  <link rel="canonical" href="{safe_url}/" />')
+                extra_head.append(f'  <meta property="og:url" content="{safe_url}/" />')
+            gsc_token = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+            if gsc_token:
+                extra_head.append(f'  <meta name="google-site-verification" content="{html.escape(gsc_token, quote=True)}" />')
+            if extra_head:
+                text = text.replace("</head>", "\n".join(extra_head) + "\n</head>", 1)
+                content = text.encode("utf-8")
+
+        is_binary = bool(content_type and not content_type.startswith("text/") and "javascript" not in content_type)
+        ct_header = content_type if is_binary else f"{content_type or 'application/octet-stream'}; charset=utf-8"
         headers = [
-            ("Content-Type", f"{content_type or 'application/octet-stream'}; charset=utf-8"),
+            ("Content-Type", ct_header),
             ("Content-Length", str(len(content))),
-            ("Cache-Control", "public, max-age=3600"),
+            ("Cache-Control", "no-cache" if rel_path.endswith(".html") else "public, max-age=3600"),
         ]
         return int(HTTPStatus.OK), headers, content
+
+    @staticmethod
+    def _text_response(
+        text: str, content_type: str, status: int = HTTPStatus.OK
+    ) -> tuple[int, list[tuple[str, str]], bytes]:
+        body = text.encode("utf-8")
+        headers = [
+            ("Content-Type", f"{content_type}; charset=utf-8"),
+            ("Content-Length", str(len(body))),
+            ("Cache-Control", "public, max-age=3600"),
+        ]
+        return int(status), headers, body
 
     @staticmethod
     def _parse_json_body(raw_body: bytes) -> tuple[dict[str, Any] | None, str | None]:
@@ -68,15 +107,39 @@ class ChatbotRouter:
             return None, f"Invalid JSON: {exc}"
 
     def handle(
-        self, method: str, raw_path: str, raw_body: bytes = b""
+        self, method: str, raw_path: str, raw_body: bytes = b"", base_url: str = ""
     ) -> tuple[int, list[tuple[str, str]], bytes]:
         path = urlparse(raw_path).path
+        site_url = (base_url or "http://127.0.0.1:8000").rstrip("/")
 
         if method == "GET":
             if path == "/" or path == "/index.html":
-                return self._serve_static("index.html")
+                return self._serve_static("index.html", base_url=site_url)
             if path == "/admin" or path == "/admin.html":
-                return self._serve_static("admin.html")
+                return self._serve_static("admin.html", base_url=site_url)
+            if path == "/robots.txt":
+                robots = (
+                    "User-agent: *\n"
+                    "Allow: /\n"
+                    "Disallow: /admin\n"
+                    "Disallow: /api/\n\n"
+                    f"Sitemap: {site_url}/sitemap.xml\n"
+                )
+                return self._text_response(robots, "text/plain")
+            if path == "/sitemap.xml":
+                today = date.today().isoformat()
+                sitemap = (
+                    '<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                    "  <url>\n"
+                    f"    <loc>{html.escape(site_url)}/</loc>\n"
+                    f"    <lastmod>{today}</lastmod>\n"
+                    "    <changefreq>weekly</changefreq>\n"
+                    "    <priority>1.0</priority>\n"
+                    "  </url>\n"
+                    "</urlset>\n"
+                )
+                return self._text_response(sitemap, "application/xml")
             if path.startswith("/static/"):
                 return self._serve_static(path[len("/static/"):])
             if path == "/api/health":
@@ -196,7 +259,10 @@ def create_wsgi_app(
         except ValueError:
             content_length = 0
         raw_body = environ["wsgi.input"].read(content_length) if content_length > 0 else b""
-        status_code, headers, body = router.handle(method, path, raw_body)
+        host = environ.get("HTTP_X_FORWARDED_HOST") or environ.get("HTTP_HOST") or "127.0.0.1:8000"
+        proto = environ.get("HTTP_X_FORWARDED_PROTO") or environ.get("wsgi.url_scheme") or "http"
+        base_url = f"{proto}://{host}".rstrip("/")
+        status_code, headers, body = router.handle(method, path, raw_body, base_url=base_url)
         phrase = HTTPStatus(status_code).phrase
         start_response(f"{status_code} {phrase}", headers)
         return [body]
@@ -230,7 +296,8 @@ class ChatbotRequestHandler(BaseHTTPRequestHandler):
     def _dispatch(self, method: str) -> None:
         length = int(self.headers.get("Content-Length", "0") or 0)
         raw_body = self.rfile.read(min(length, 1_000_001)) if length > 0 else b""
-        status, headers, body = self.server.router.handle(method, self.path, raw_body)
+        base_url = resolve_base_url(self.headers)
+        status, headers, body = self.server.router.handle(method, self.path, raw_body, base_url=base_url)
         self.send_response(status)
         for k, v in headers:
             self.send_header(k, v)

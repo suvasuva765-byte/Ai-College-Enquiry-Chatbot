@@ -124,11 +124,23 @@ class TestDatabaseAndHTTPAPI(unittest.TestCase):
         self.assertEqual(analytics["summary"]["total_enquiries"], 1)
 
     def test_static_pages_and_assets_served(self) -> None:
-        for path in ("/", "/admin", "/static/styles.css", "/static/app.js", "/static/admin.js", "/static/campus-banner.jpg"):
+        for path in ("/", "/admin", "/robots.txt", "/sitemap.xml", "/static/styles.css", "/static/app.js", "/static/admin.js", "/static/campus-banner.jpg"):
             url = f"http://127.0.0.1:{self.port}{path}"
             with urllib.request.urlopen(url, timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
-                self.assertGreater(len(resp.read()), 100)
+                body = resp.read()
+                self.assertGreater(len(body), 80)
+                if path == "/":
+                    text = body.decode("utf-8")
+                    self.assertIn('name="description"', text)
+                    self.assertIn("application/ld+json", text)
+                    self.assertIn('rel="canonical"', text)
+                elif path == "/admin":
+                    self.assertIn("noindex, nofollow", body.decode("utf-8"))
+                elif path == "/robots.txt":
+                    self.assertIn("Sitemap:", body.decode("utf-8"))
+                elif path == "/sitemap.xml":
+                    self.assertIn("<urlset", body.decode("utf-8"))
 
     def test_vercel_wsgi_entrypoint(self) -> None:
         wsgi = create_wsgi_app(nlp=self.nlp, db=self.db)
