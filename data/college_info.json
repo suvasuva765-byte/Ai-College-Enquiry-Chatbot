@@ -3,6 +3,7 @@
   "short_name": "EEC",
   "tagline": "An Autonomous Institution | NAAC 'A+' Grade | Affiliated to Anna University",
   "established": 2007,
+  "counseling_code": "2634",
   "affiliation": "Autonomous Institution affiliated to Anna University, Chennai; Approved by AICTE & UGC 2(f), 12(B)",
   "accreditation": "NAAC 'A+' Grade & NBA Accredited Programs (Aero, CSE, Mech, ECE)",
   "address": "NH-544, Salem Main Road, Pallakkapalayam, Komarapalayam, Namakkal District, Tamil Nadu - 637303",
@@ -13,6 +14,33 @@
   "polytechnic_name": "Excel Polytechnic College, Komarapalayam (Excel Group Institutions)",
   "polytechnic_website": "https://excelinstitutions.com/excel_polytechnic/",
   "office_hours": "Monday to Saturday, 9:00 AM - 5:00 PM",
+  "latest_updates": [
+    {
+      "badge": "NEW",
+      "title": "Admissions Open 2026–27 (TNEA Code: 2634)",
+      "query": "What is the admission process?"
+    },
+    {
+      "badge": "ACCREDITED",
+      "title": "Autonomous • NAAC 'A+' • NBA Programs",
+      "query": "Tell me about Excel Engineering College"
+    },
+    {
+      "badge": "CAREERS",
+      "title": "Campus Placement Drives & Training",
+      "query": "How are the placements?"
+    },
+    {
+      "badge": "INNOVATION",
+      "title": "Excel TBI & IIC Innovation Labs",
+      "query": "Tell me about labs and library"
+    },
+    {
+      "badge": "DIPLOMA",
+      "title": "Excel Polytechnic College Admissions",
+      "query": "Tell me about Excel Polytechnic College"
+    }
+  ],
   "courses": {
     "btech_cse": {
       "name": "B.E. in Computer Science & Engineering (CSE)",
@@ -135,5 +163,60 @@
       "eligibility": "10th Pass (SSLC) for 3-Year Diploma; 12th / ITI for Direct Second Year Lateral Entry.",
       "highlights": "AICTE & DTE approved Diploma in Mechanical, Civil, EEE, ECE, Automobile, Computer Engineering, MLT & X-Ray Technology at Pallakkapalayam, Komarapalayam."
     }
+  },
+  "placements": {
+    "placement_cell": "Centre for Training and Placement",
+    "placement_rate": "70%–83% across eligible graduating batches",
+    "package_range": "₹1.5 – ₹4.5 LPA (Entry/Core) up to ₹7.0 – ₹12.5 LPA (Specialized Tech & Product Roles)",
+    "training_support": "Dedicated pre-placement training from pre-final semesters covering coding, aptitude, communication, mock interviews, and joint campus job fairs.",
+    "portal": "https://excelinstitutions.com/excel_engg/",
+    "sectors": [
+      {
+        "name": "IT, Software Services & Product Tech",
+        "companies": [
+          "TCS (Tata Consultancy Services)",
+          "Cognizant",
+          "Wipro Technologies",
+          "Hexaware Technologies",
+          "Tech Mahindra",
+          "DXC Technology",
+          "Aspire Systems",
+          "Kaar Technologies",
+          "Mallow Technologies",
+          "Avasoft Ltd",
+          "Zifo R&D Solutions",
+          "Onebill Software",
+          "Intellipaat",
+          "Matrimony.com",
+          "Zilogic Systems"
+        ]
+      },
+      {
+        "name": "Core Engineering, Auto & Manufacturing",
+        "companies": [
+          "TVS Motor Company",
+          "Renault Nissan",
+          "L&T / L&T Infotech",
+          "Schneider Electric",
+          "Texmo Industries",
+          "KMIL Motherson Group",
+          "Sharda Motor Industries",
+          "Sakthi Auto Component",
+          "LS Automotive",
+          "Micro Labs"
+        ]
+      },
+      {
+        "name": "Infrastructure, Healthcare & Services",
+        "companies": [
+          "Teemage Builders",
+          "P & C Projects",
+          "SK Planners & Builders",
+          "Sigaram Infra",
+          "Omega Healthcare",
+          "Venpa Global Technologies"
+        ]
+      }
+    ]
   }
 }

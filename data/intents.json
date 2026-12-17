@@ -236,7 +236,7 @@
         "steps for new admission"
       ],
       "responses": [
-        "**Admission Process at {college_name} (Step-by-Step):**\n1. **Online Enquiry / Registration:** Visit {website} or click **Submit Enquiry** right here to register your interest.\n2. **Counseling / Merit Screening:** Apply through **TNEA** (for B.E./B.Tech), **TANCET** (for MCA/MBA/M.E.), or Management Quota counseling.\n3. **Document Verification:** Submit 10th & 12th marksheets, Transfer Certificate, Community/Nativity Certificate (if applicable), and ID proof.\n4. **Seat Confirmation:** Complete admission formalities at the campus Admissions Cell ({helpline})."
+        "**Admission Process at {college_name} (Step-by-Step):**\n1. **Online Enquiry / Registration:** Visit {website} or click **Submit Enquiry** right here to register your interest.\n2. **Counseling / Merit Screening:** Apply through **TNEA (Counseling Code: 2634)** for B.E./B.Tech, **TANCET** for MCA/MBA/M.E., or Management Quota counseling.\n3. **Document Verification:** Submit 10th & 12th marksheets, Transfer Certificate, Community/Nativity Certificate (if applicable), and ID proof.\n4. **Seat Confirmation:** Complete admission formalities at the campus Admissions Cell ({helpline})."
       ],
       "suggestions": ["Important Dates", "Eligibility", "Submit Enquiry", "Documents Required"]
     },
@@ -379,10 +379,14 @@
         "average ctc and job offers",
         "what is the highest package",
         "how many students get placed every year",
-        "placement training and internships"
+        "placement training and internships",
+        "students appointed in companies",
+        "which companies hire students",
+        "list of hiring companies",
+        "many company hires and job placements"
       ],
       "responses": [
-        "**Placements & Career Development — Excel Engineering College ({short_name}):**\n• **Training & Placement Cell:** Dedicated placement training from early semesters covering aptitude, coding, communication, and mock interviews.\n• **Industry Connect:** Regular campus recruitment drives by leading IT, core engineering, and management companies.\n• **More Details:** Explore placement records and recruiters at https://excelinstitutions.com/ or {website}."
+        "**Placements & Company Hiring — Excel Engineering College ({short_name}):**\n• **Centre for Training & Placement:** Hundreds of students are appointed across IT, core engineering, and management drives every cycle (70%–83% batch placement track record).\n• **Package Range:** Entry/core packages from ₹1.5–4.5 LPA up to **₹7.0–12.5 LPA** in specialized tech & product drives.\n• **IT & Tech Recruiters:** TCS, Cognizant, Wipro, Hexaware, Tech Mahindra, DXC Technology, Aspire Systems, Kaar Technologies, Mallow Technologies, Zifo R&D, Avasoft & Intellipaat.\n• **Core & Infrastructure Recruiters:** TVS Motor, Renault Nissan, L&T, Schneider Electric, Texmo Industries, KMIL Motherson Group, LS Automotive, Sharda Motor, Micro Labs, Teemage Builders & Omega Healthcare.\n• **More Details:** Click **Placements** in the header or visit {website}."
       ],
       "suggestions": ["Courses Offered", "B.Tech AI & ML Details", "Submit Enquiry"]
     },
@@ -405,7 +409,7 @@
         "cultural fest and tech events on campus"
       ],
       "responses": [
-        "**Campus Infrastructure & Student Life — Excel Engineering College ({short_name}):**\n• **Labs & Innovation:** Modern computing centers, AI & Data Science labs, Aeronautical, ECE/VLSI, Mechanical, and research workshops.\n• **Central Library:** Rich collection of engineering & management books, national/international e-journals, and digital library access.\n• **Sports & Clubs:** Outdoor playgrounds, indoor games, NSS/NCC, technical symposiums, and student clubs.\n• **Virtual Overview:** Visit https://excelinstitutions.com/ or {website} for campus galleries."
+        "**Campus Infrastructure & Student Life — Excel Engineering College ({short_name}):**\n• **Labs & Innovation:** Modern computing centers, AI & Data Science labs, Aeronautical, ECE/VLSI, Mechanical, **Institution's Innovation Council (IIC)**, and **Excel Technology Business Incubator (Excel TBI)**.\n• **Central Library:** Rich collection of engineering & management books, national/international e-journals, and digital library access.\n• **Sports & Clubs:** Outdoor playgrounds, indoor games, NSS/NCC, technical symposiums, and student clubs.\n• **Virtual Overview:** Visit https://excelinstitutions.com/ or {website} for campus galleries."
       ],
       "suggestions": ["Hostel Facilities", "Placements", "Campus Tour"]
     },

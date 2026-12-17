@@ -70,11 +70,20 @@
           </div>
         </div>
         <div class="header-actions">
+          <button class="btn-secondary" id="openCoursesBtn">Explore Courses</button>
+          <button class="btn-secondary" id="openPlacementsBtn">Placements</button>
+          <button class="btn-secondary" id="openToolsBtn">Student Tools</button>
           <button class="btn-secondary" id="openEnquiryBtn">Submit Enquiry</button>
+          <button class="icon-btn" id="exportChatBtn" title="Download chat transcript" aria-label="Download chat transcript">&#11015;</button>
           <button class="icon-btn" id="clearChatBtn" title="Clear conversation" aria-label="Clear conversation">&#8635;</button>
           <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">&#9790;</button>
         </div>
       </header>
+
+      <div class="latest-bar" id="latestUpdatesBar" aria-label="Latest college updates">
+        <span class="latest-label">LATEST</span>
+        <div class="latest-pills" id="latestPills"></div>
+      </div>
 
       <section class="chat-messages" id="chatMessages" aria-live="polite">
         <!-- Messages rendered dynamically -->
@@ -89,13 +98,145 @@
         <input
           type="text"
           id="userInput"
-          placeholder="Ask about B.Tech, BCA, fees, placements, hostel, or scholarships..."
+          placeholder="Ask about B.E., B.Tech AI &amp; ML, TNEA 2634, Polytechnic, fees, or placements..."
           autocomplete="off"
           required
         />
         <button type="submit" class="send-btn" id="sendBtn">Send</button>
       </form>
     </main>
+  </div>
+
+  <!-- Course Explorer Modal -->
+  <div class="modal-backdrop hidden" id="coursesModal" role="dialog" aria-modal="true" aria-labelledby="coursesModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="coursesModalTitle">Programs &amp; Eligibility Explorer</h3>
+          <p class="status-line">TNEA Counseling Code: <strong>2634</strong> &bull; Excel Engineering &amp; Polytechnic</p>
+        </div>
+        <button class="icon-btn" id="closeCoursesBtn" aria-label="Close courses modal">&times;</button>
+      </div>
+      <input type="text" id="courseSearchInput" class="course-search" placeholder="Filter courses (e.g., AI, CSE, Aero, MBA, Diploma)..." />
+      <div class="course-grid" id="coursesGrid"></div>
+    </div>
+  </div>
+
+  <!-- Placements & Hiring Companies Modal -->
+  <div class="modal-backdrop hidden" id="placementsModal" role="dialog" aria-modal="true" aria-labelledby="placementsModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="placementsModalTitle">Placements &amp; Hiring Companies</h3>
+          <p class="status-line" id="placementSubtitle">Centre for Training &amp; Placement &bull; Excel Engineering College</p>
+        </div>
+        <button class="icon-btn" id="closePlacementsBtn" aria-label="Close placements modal">&times;</button>
+      </div>
+      <div class="placement-stats" id="placementStatsGrid"></div>
+      <div class="recruiter-sectors" id="recruiterSectors"></div>
+      <div class="modal-actions" style="margin-top:16px;">
+        <button type="button" class="btn-secondary" id="askPlacementsBtn">Ask AI About Placements</button>
+        <button type="button" class="send-btn" id="applyPlacementsBtn">Submit Enquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Student Tools Modal (Eligibility Checker, Course Comparison, Fee & Campus Estimator) -->
+  <div class="modal-backdrop hidden" id="toolsModal" role="dialog" aria-modal="true" aria-labelledby="toolsModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="toolsModalTitle">Interactive Student Tools</h3>
+          <p class="status-line">Eligibility Checker &bull; Course Comparison &bull; Fee &amp; Campus Estimator</p>
+        </div>
+        <button class="icon-btn" id="closeToolsBtn" aria-label="Close student tools">&times;</button>
+      </div>
+
+      <div class="tool-tabs" role="tablist">
+        <button type="button" class="tool-tab active" data-tab="eligibilityTab">1. Eligibility &amp; TNEA</button>
+        <button type="button" class="tool-tab" data-tab="compareTab">2. Compare Courses</button>
+        <button type="button" class="tool-tab" data-tab="estimatorTab">3. Fee &amp; Campus Guide</button>
+      </div>
+
+      <!-- Tab 1: Eligibility & TNEA Cutoff Checker -->
+      <div class="tool-panel" id="eligibilityTab">
+        <div class="tool-form-row">
+          <label>
+            Highest Qualification
+            <select id="eligQualification">
+              <option value="12th_pcm">12th / HSC (Physics, Chemistry &amp; Maths)</option>
+              <option value="10th_sslc">10th Pass (SSLC)</option>
+              <option value="12th_iti">12th / ITI (Lateral Entry)</option>
+              <option value="ug_grad">Graduation (BCA / B.Sc / B.E. / Any Degree)</option>
+            </select>
+          </label>
+          <label>
+            Marks % (or TNEA Cutoff / 200)
+            <input type="number" id="eligMarks" min="35" max="200" value="75" placeholder="e.g., 75 or 165" />
+          </label>
+          <button type="button" class="send-btn" id="checkEligBtn">Check Eligibility</button>
+        </div>
+        <div class="elig-results" id="eligResults"></div>
+      </div>
+
+      <!-- Tab 2: Side-by-Side Course Comparison -->
+      <div class="tool-panel hidden" id="compareTab">
+        <div class="tool-form-row">
+          <label>
+            Program A
+            <select id="compareCourseA"></select>
+          </label>
+          <label>
+            Program B
+            <select id="compareCourseB"></select>
+          </label>
+        </div>
+        <div id="compareTableWrap"></div>
+      </div>
+
+      <!-- Tab 3: Fee & Campus Estimator -->
+      <div class="tool-panel hidden" id="estimatorTab">
+        <div class="tool-form-row">
+          <label>
+            Program Level
+            <select id="estProgram">
+              <option value="55000">B.E. / B.Tech (Govt TNEA Quota est.)</option>
+              <option value="85000">B.E. / B.Tech (Management Quota est.)</option>
+              <option value="45000">MCA / MBA (Postgraduate est.)</option>
+              <option value="32000">Diploma / Polytechnic (est.)</option>
+            </select>
+          </label>
+          <label>
+            Accommodation
+            <select id="estHostel">
+              <option value="0">Day Scholar (No Hostel)</option>
+              <option value="72000">Campus Hostel Non-AC + Mess (est.)</option>
+              <option value="95000">Campus Hostel AC + Mess (est.)</option>
+            </select>
+          </label>
+          <label>
+            College Bus Transport
+            <select id="estTransport">
+              <option value="0">Own / Hostel Resident (₹0)</option>
+              <option value="22000">College Bus Fleet (~₹22,000/yr)</option>
+            </select>
+          </label>
+          <label>
+            Merit Scholarship Aid
+            <select id="estScholarship">
+              <option value="0">None (0%)</option>
+              <option value="0.25">25% Tuition Waiver</option>
+              <option value="0.50">50% Tuition Waiver</option>
+            </select>
+          </label>
+        </div>
+        <div class="estimator-summary" id="estimatorSummary"></div>
+        <div class="modal-actions" style="margin-top:12px;">
+          <a class="btn-secondary" style="text-decoration:none;" href="https://maps.google.com/?q=Excel+Engineering+College+Komarapalayam+Namakkal" target="_blank" rel="noopener">Open Campus Map (NH-544)</a>
+          <button type="button" class="send-btn" id="bookVisitBtn">Book Campus Visit</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Admission Enquiry Modal -->

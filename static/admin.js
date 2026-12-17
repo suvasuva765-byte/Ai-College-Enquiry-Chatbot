@@ -2,6 +2,8 @@ if (localStorage.getItem("college_chat_theme") === "dark") {
   document.body.classList.add("dark");
 }
 
+let latestEnquiries = [];
+
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -63,6 +65,7 @@ async function loadAnalytics() {
   // Enquiries table
   const enquiriesBody = document.getElementById("enquiriesBody");
   const enquiries = data.enquiries || [];
+  latestEnquiries = enquiries;
   enquiriesBody.innerHTML = enquiries.length
     ? enquiries
         .map(
@@ -114,6 +117,29 @@ async function loadAnalytics() {
 }
 
 document.getElementById("refreshBtn").addEventListener("click", loadAnalytics);
+
+document.getElementById("adminThemeBtn").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem("college_chat_theme", document.body.classList.contains("dark") ? "dark" : "light");
+});
+
+document.getElementById("exportCsvBtn").addEventListener("click", () => {
+  const headers = ["ID", "Full Name", "Email", "Phone", "Course", "Message", "Status", "Created At"];
+  const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [
+    headers.join(","),
+    ...latestEnquiries.map((e) =>
+      [e.id, e.full_name, e.email, e.phone, e.course, e.message, e.status, e.created_at].map(esc).join(",")
+    ),
+  ];
+  const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "admission-enquiries.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+});
 
 document.getElementById("retrainBtn").addEventListener("click", async () => {
   const btn = document.getElementById("retrainBtn");
