@@ -124,12 +124,12 @@ class TestDatabaseAndHTTPAPI(unittest.TestCase):
         self.assertEqual(analytics["summary"]["total_enquiries"], 1)
 
     def test_static_pages_and_assets_served(self) -> None:
-        for path in ("/", "/admin", "/robots.txt", "/sitemap.xml", "/static/styles.css", "/static/app.js", "/static/admin.js", "/static/campus-banner.jpg"):
+        for path in ("/", "/admin", "/robots.txt", "/sitemap.xml", "/google8c0b5a88a0efef12.html", "/static/styles.css", "/static/app.js", "/static/admin.js", "/static/campus-banner.jpg"):
             url = f"http://127.0.0.1:{self.port}{path}"
             with urllib.request.urlopen(url, timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
                 body = resp.read()
-                self.assertGreater(len(body), 80)
+                self.assertGreater(len(body), 30)
                 if path == "/":
                     text = body.decode("utf-8")
                     self.assertIn('name="description"', text)
@@ -141,6 +141,8 @@ class TestDatabaseAndHTTPAPI(unittest.TestCase):
                     self.assertIn("Sitemap:", body.decode("utf-8"))
                 elif path == "/sitemap.xml":
                     self.assertIn("<urlset", body.decode("utf-8"))
+                elif path == "/google8c0b5a88a0efef12.html":
+                    self.assertIn("google-site-verification: google8c0b5a88a0efef12.html", body.decode("utf-8"))
 
     def test_vercel_wsgi_entrypoint(self) -> None:
         wsgi = create_wsgi_app(nlp=self.nlp, db=self.db)

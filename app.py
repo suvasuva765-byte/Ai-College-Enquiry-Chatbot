@@ -140,6 +140,12 @@ class ChatbotRouter:
                     "</urlset>\n"
                 )
                 return self._text_response(sitemap, "application/xml")
+            if re.fullmatch(r"/google[a-f0-9]+\.html", path):
+                fname = path.lstrip("/")
+                for root in (BASE_DIR, STATIC_DIR):
+                    candidate = (root / fname).resolve()
+                    if candidate.parent == root.resolve() and candidate.is_file():
+                        return self._text_response(candidate.read_text(encoding="utf-8"), "text/html")
             if path.startswith("/static/"):
                 return self._serve_static(path[len("/static/"):])
             if path == "/api/health":
