@@ -40,6 +40,10 @@ class TestNLPEngine(unittest.TestCase):
         self.assertEqual(course_res["course_context"], "btech_aiml")
         self.assertIn("Artificial Intelligence & Machine Learning", course_res["response"])
 
+        mca_details = self.nlp.predict("MCA Details", session_id="s1b")
+        self.assertEqual(mca_details["intent"], "course_specific:courses_overview")
+        self.assertIn("Total Intake", mca_details["response"])
+
         followup = self.nlp.predict("What is its fee?", session_id="s1")
         self.assertEqual(followup["course_context"], "btech_aiml")
         expected_fee = self.nlp.college_info["courses"]["btech_aiml"]["annual_fee"]
@@ -120,7 +124,7 @@ class TestDatabaseAndHTTPAPI(unittest.TestCase):
         self.assertEqual(analytics["summary"]["total_enquiries"], 1)
 
     def test_static_pages_and_assets_served(self) -> None:
-        for path in ("/", "/admin", "/static/styles.css", "/static/app.js", "/static/admin.js"):
+        for path in ("/", "/admin", "/static/styles.css", "/static/app.js", "/static/admin.js", "/static/campus-banner.jpg"):
             url = f"http://127.0.0.1:{self.port}{path}"
             with urllib.request.urlopen(url, timeout=5) as resp:
                 self.assertEqual(resp.status, 200)

@@ -262,6 +262,57 @@ async function sendMessage(text) {
 
 let cachedCollegeInfo = null;
 
+function renderWelcomeHero() {
+  const hero = document.createElement("div");
+  hero.className = "welcome-hero";
+  hero.innerHTML = `
+    <div class="hero-banner-wrap">
+      <img class="hero-banner-img" src="/static/campus-banner.jpg" alt="Excel Engineering College Campus" onerror="this.style.display='none'" />
+      <div class="hero-banner-overlay">
+        <h3>Excel Engineering College &amp; Excel Polytechnic College</h3>
+        <p>NH-544, Komarapalayam &bull; Autonomous &bull; NAAC 'A+' &bull; NBA Accredited &bull; TNEA Code: 2634</p>
+      </div>
+    </div>
+    <div class="hero-cards-grid">
+      <button type="button" class="hero-card" data-hero-action="courses">
+        <div class="hero-card-title">Courses &amp; TNEA 2634</div>
+        <div class="hero-card-desc">Explore 8 B.E., B.Tech, MBA, MCA &amp; Polytechnic Diploma programs.</div>
+      </button>
+      <button type="button" class="hero-card" data-hero-action="placements">
+        <div class="hero-card-title">31+ Hiring Companies</div>
+        <div class="hero-card-desc">TCS, Cognizant, Wipro, TVS Motor, L&amp;T &amp; up to ₹12.5 LPA packages.</div>
+      </button>
+      <button type="button" class="hero-card" data-hero-action="tools">
+        <div class="hero-card-title">Eligibility &amp; Fee Tools</div>
+        <div class="hero-card-desc">Check cutoff eligibility, compare 2 courses &amp; estimate fees.</div>
+      </button>
+      <button type="button" class="hero-card" data-hero-action="hostel">
+        <div class="hero-card-title">Hostel &amp; Campus Life</div>
+        <div class="hero-card-desc">Separate hostels, NH-544 bus fleet, Excel TBI &amp; IIC labs.</div>
+      </button>
+    </div>
+  `;
+
+  hero.querySelector('[data-hero-action="courses"]').addEventListener("click", () => {
+    renderCoursesExplorer(courseSearchInput ? courseSearchInput.value : "");
+    coursesModal.classList.remove("hidden");
+  });
+  hero.querySelector('[data-hero-action="placements"]').addEventListener("click", () => {
+    renderPlacementsModal();
+    placementsModal.classList.remove("hidden");
+  });
+  hero.querySelector('[data-hero-action="tools"]').addEventListener("click", () => {
+    initStudentTools();
+    toolsModal.classList.remove("hidden");
+  });
+  hero.querySelector('[data-hero-action="hostel"]').addEventListener("click", () => {
+    sendMessage("Is hostel facility available?");
+  });
+
+  chatMessages.appendChild(hero);
+  scrollToBottom();
+}
+
 function showWelcomeMessage(collegeInfo) {
   const info = collegeInfo || cachedCollegeInfo;
   chatMessages.innerHTML = "";
@@ -273,6 +324,7 @@ function showWelcomeMessage(collegeInfo) {
     text: `Welcome to **${name} (${shortName})**!\nI'm your AI College Enquiry Chatbot. Ask me anything about **courses, TNEA 2634 admissions, Polytechnic diploma programs, fees, placements, hostels, or scholarships**.`,
     intent: "welcome",
   });
+  renderWelcomeHero();
   renderSuggestions(["Courses Offered", "Polytechnic / Diploma", "Admission Process", "Placements", "Hostel Facilities", "Submit Enquiry"]);
 }
 
@@ -394,20 +446,17 @@ async function loadCollegeInfo() {
 
     document.getElementById("collegeShortName").textContent = info.short_name || "EEC";
     document.getElementById("collegeFullName").textContent = info.college_name || "Excel Engineering College";
-    document.getElementById("collegeTagline").textContent = info.tagline || "";
+    document.getElementById("collegeTagline").textContent = info.college_name || "Excel Engineering College";
     document.getElementById("infoHelpline").textContent = info.helpline || "";
     document.getElementById("infoEmail").textContent = info.admissions_email || "";
     document.getElementById("infoHours").textContent = info.office_hours || "";
     const websiteLink = document.getElementById("infoWebsite");
     if (websiteLink && info.website) {
       websiteLink.href = info.website;
-      websiteLink.textContent = info.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
     }
     const polyLink = document.getElementById("infoPolytechnicWebsite");
     if (polyLink && (info.polytechnic_website || info.group_website)) {
-      const polyUrl = info.polytechnic_website || info.group_website;
-      polyLink.href = polyUrl;
-      polyLink.textContent = polyUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      polyLink.href = info.polytechnic_website || info.group_website;
     }
     if (metrics.cv_accuracy) {
       document.getElementById("modelStatusPill").textContent =

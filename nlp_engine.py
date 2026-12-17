@@ -359,10 +359,13 @@ class CollegeChatbotNLP:
             or best_prob < self.confidence_threshold
             or len(cleaned.split()) <= 4
         ):
-            reply = self._build_course_response(detected_course, best_intent)
-            session["last_intent"] = best_intent
+            effective_tag = best_intent
+            if re.search(r"\b(detail|overview|about|highlight|intake|duration)\b", cleaned):
+                effective_tag = "courses_overview"
+            reply = self._build_course_response(detected_course, effective_tag)
+            session["last_intent"] = effective_tag
             return {
-                "intent": f"course_specific:{best_intent}",
+                "intent": f"course_specific:{effective_tag}",
                 "confidence": max(effective_conf, 0.85),
                 "response": reply,
                 "suggestions": ["Admission Process", "Scholarships", "Placements", "Submit Enquiry"],
